@@ -1,0 +1,22 @@
+<!--
+  Lead Tracking Kit for Squarespace.
+  Settings > Advanced > Code Injection > Footer (needs a plan with code injection).
+  Host lead-tracking.js somewhere you control (for example Settings > Files, or a CDN)
+  and replace the src below.
+
+  Squarespace form blocks are built after page load, so the kit watches the page
+  and fills new forms as they appear. Squarespace only stores hidden fields that
+  exist in the form builder, so add hidden fields named lead_source, first_source
+  and lead_campaign to each form block (Form > Fields > Hidden).
+-->
+<script src="https://YOUR-CDN.example/lead-tracking.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.LeadTracking) return;
+    window.LeadTracking.init({
+      formSelector: '.sqs-block-form form, .newsletter-form, form[data-lead-form]',
+      shopifyTags: false,
+      sendGtag: true // most Squarespace sites use the built-in GA4 (gtag) connection
+    });
+  });
+</script>

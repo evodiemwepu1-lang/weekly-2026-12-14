@@ -1,0 +1,21 @@
+{% comment %}
+  Lead Tracking Kit for Shopify.
+  1. Upload src/lead-tracking.js to the theme's assets folder as lead-tracking.js
+  2. Add {% render 'lead-tracking' %} just before </body> in layout/theme.liquid
+  3. Add data-lead-form to any form you want tracked, or change formSelector below.
+
+  Newsletter and contact forms that use {% form 'customer' %} get a
+  "lead-source:..." tag added to contact[tags], so the source shows on the customer.
+{% endcomment %}
+<script src="{{ 'lead-tracking.js' | asset_url }}" defer></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (!window.LeadTracking) return;
+    window.LeadTracking.init({
+      formSelector: 'form[data-lead-form], form#ContactFooter, form[id^="ContactForm"], form[id^="newsletter"]',
+      shopifyTags: true,
+      sendGtag: false, // set to true if you use gtag.js directly instead of Google Tag Manager
+      debug: {% if request.design_mode %}true{% else %}false{% endif %}
+    });
+  });
+</script>

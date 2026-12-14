@@ -1,0 +1,10 @@
+{
+  "name": "lead-tracking-kit",
+  "version": "1.0.0",
+  "description": "Lead source tracking and GA4 generate_lead events for Shopify, Squarespace and plain HTML forms.",
+  "main": "src/lead-tracking.js",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT"
+}
